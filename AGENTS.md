@@ -36,3 +36,4 @@ use the editor.
 - The system prompt text is the user's verbatim wording; change it only when the user asks.
 - Request limits for the chat live in `src/lib/chat-validation.ts` and are enforced on the server with HTTP 400; the client imports the same constants. Tests: `src/test/chat-validation.test.ts`.
 - `/api/chat` streams newline-delimited JSON (`{"delta"}` / `{"error"}`), adapted from the gateway's Responses events.
+- The hourly usage limit of `/api/chat` is an in-memory counter per IP in `src/lib/rate-limit.server.ts`, checked after validation and answered with HTTP 429. Why: the user accepted the in-memory tradeoff and declined Lovable Cloud for it. Tests: `src/test/rate-limit.test.ts`.

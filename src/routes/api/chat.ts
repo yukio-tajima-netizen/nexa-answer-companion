@@ -7,11 +7,16 @@ import {
 } from "@lovable.dev/ai-gateway";
 import { buildSystemPrompt } from "@/lib/chat-prompt.server";
 import { validateChatRequest } from "@/lib/chat-validation";
+import { RATE_LIMIT_MESSAGE, clientAddress, takeMessageSlot } from "@/lib/rate-limit.server";
 
-function jsonError(status: number, error: string) {
+function jsonError(status: number, error: string, extraHeaders: Record<string, string> = {}) {
   return new Response(JSON.stringify({ error }), {
     status,
-    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+      ...extraHeaders,
+    },
   });
 }
 
@@ -51,6 +56,14 @@ export const Route = createFileRoute("/api/chat")({
         }
         const validation = validateChatRequest(body);
         if (!validation.ok) return jsonError(400, validation.error);
+
+        // Only valid messages count towards the hourly limit.
+        const slot = takeMessageSlot(clientAddress(request));
+        if (!slot.allowed) {
+          return jsonError(429, RATE_LIMIT_MESSAGE, {
+            "Retry-After": String(slot.retryAfterSeconds),
+          });
+        }
 
         let events;
         try {
