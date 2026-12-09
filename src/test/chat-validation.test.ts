@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { historyToSend, splitSource, validateChatRequest } from "@/lib/chat-validation";
+import {
+  exceedsUserMessageLimit,
+  historyToSend,
+  splitSource,
+  validateChatRequest,
+} from "@/lib/chat-validation";
 
 const user = (content: string) => ({ role: "user" as const, content });
 const assistant = (content: string) => ({ role: "assistant" as const, content });
@@ -29,6 +34,13 @@ describe("validateChatRequest", () => {
     expect(validateChatRequest({ messages: [{ role: "system", content: "x" }] }).ok).toBe(false);
     expect(validateChatRequest({ messages: [] }).ok).toBe(false);
     expect(validateChatRequest(null).ok).toBe(false);
+  });
+});
+
+describe("exceedsUserMessageLimit", () => {
+  it("allows exactly 1000 characters and blocks 1001", () => {
+    expect(exceedsUserMessageLimit("a".repeat(1000))).toBe(false);
+    expect(exceedsUserMessageLimit("a".repeat(1001))).toBe(true);
   });
 });
 

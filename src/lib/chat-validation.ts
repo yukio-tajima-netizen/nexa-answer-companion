@@ -63,6 +63,11 @@ export function validateChatRequest(body: unknown): ChatValidationResult {
   return { ok: true, messages };
 }
 
+/** True when a typed message is over the limit and must not be sent. */
+export function exceedsUserMessageLimit(text: string): boolean {
+  return text.length > MAX_USER_MESSAGE_CHARS;
+}
+
 /** The slice of the conversation the client sends: the last messages, within the server limit. */
 export function historyToSend(messages: ChatMessage[]): ChatMessage[] {
   return messages.slice(-MAX_HISTORY_MESSAGES);

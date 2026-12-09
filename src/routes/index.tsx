@@ -6,6 +6,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { AssistantMessage } from "@/components/chat/AssistantMessage";
 import {
   MAX_USER_MESSAGE_CHARS,
+  exceedsUserMessageLimit,
   historyToSend,
   type ChatMessage,
 } from "@/lib/chat-validation";
@@ -131,8 +132,9 @@ function Index() {
   }
 
   function send(text: string) {
+    if (exceedsUserMessageLimit(text)) return;
     const content = text.trim();
-    if (!content || sending || content.length > MAX_USER_MESSAGE_CHARS) return;
+    if (!content || sending) return;
     // A failed question stays on screen; a new one replaces it instead of piling up unanswered turns.
     const base = error && messages[messages.length - 1]?.role === "user" ? messages.slice(0, -1) : messages;
     const history: ChatMessage[] = [...base, { role: "user", content }];
@@ -164,6 +166,7 @@ function Index() {
   }
 
   const empty = messages.length === 0;
+  const overLimit = exceedsUserMessageLimit(draft);
 
   return (
     <div className="flex h-dvh flex-col bg-background text-foreground">
@@ -293,7 +296,8 @@ function Index() {
                 value={draft}
                 onChange={(event) => setDraft(event.target.value)}
                 onKeyDown={onKeyDown}
-                maxLength={MAX_USER_MESSAGE_CHARS}
+                aria-invalid={overLimit}
+                aria-describedby={overLimit ? "mensagem-limite" : undefined}
                 rows={2}
                 placeholder="Escreva sua pergunta..."
                 className="max-h-40 resize-none bg-background"
@@ -301,20 +305,27 @@ function Index() {
             </div>
             <Button
               type="submit"
-              disabled={sending || draft.trim().length === 0}
+              disabled={sending || overLimit || draft.trim().length === 0}
               className="shrink-0"
             >
               <Send className="size-4" aria-hidden="true" />
               Enviar
             </Button>
           </div>
-          <p
-            className="mt-1 text-right text-xs tabular-nums text-muted-foreground"
-            aria-live="off"
-            data-testid="contador"
-          >
-            {draft.length}/{MAX_USER_MESSAGE_CHARS}
-          </p>
+          <div className="mt-1 grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3 text-xs">
+            <p id="mensagem-limite" role="alert" className="min-w-0 text-destructive">
+              {overLimit
+                ? `Sua mensagem passou de ${MAX_USER_MESSAGE_CHARS} caracteres. Reduza o texto para enviar.`
+                : null}
+            </p>
+            <p
+              className={`tabular-nums ${overLimit ? "font-medium text-destructive" : "text-muted-foreground"}`}
+              aria-live="off"
+              data-testid="contador"
+            >
+              {draft.length}/{MAX_USER_MESSAGE_CHARS}
+            </p>
+          </div>
         </form>
         <footer className="mx-auto w-full max-w-3xl px-4 pb-3 pt-1 text-center text-xs text-muted-foreground">
           Empresa fictícia criada para fins acadêmicos. Respostas geradas por IA podem conter
