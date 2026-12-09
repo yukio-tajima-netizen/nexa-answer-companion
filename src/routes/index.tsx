@@ -173,7 +173,7 @@ function Index() {
             <h1 className="truncate text-lg font-semibold tracking-tight sm:text-xl">
               Assistente Nexa
             </h1>
-            <p className="truncate text-xs text-header-muted sm:text-sm">
+            <p className="text-xs text-header-muted sm:text-sm">
               Políticas e procedimentos da Nexa Logística
             </p>
           </div>
