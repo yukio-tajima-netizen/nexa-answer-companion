@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- The chat backend is the server route `src/routes/api/chat.ts`, not a Supabase Edge Function: this stack does not run edge functions.
+- The system prompt (`src/lib/chat-prompt.server.ts`) and the knowledge base (`src/lib/knowledge-base.server.ts`, constant `KNOWLEDGE_BASE`) are server-only; never import them from components or send them to the browser. Why: the user requires them hidden from frontend code.
+- The system prompt text is the user's verbatim wording; change it only when the user asks.
+- Request limits for the chat live in `src/lib/chat-validation.ts` and are enforced on the server with HTTP 400; the client imports the same constants. Tests: `src/test/chat-validation.test.ts`.
+- `/api/chat` streams newline-delimited JSON (`{"delta"}` / `{"error"}`), adapted from the gateway's Responses events.

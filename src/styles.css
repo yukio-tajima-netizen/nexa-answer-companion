@@ -30,6 +30,15 @@
  */
 
 @theme inline {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-header: var(--header);
+  --color-header-foreground: var(--header-foreground);
+  --color-header-muted: var(--header-muted);
+  --color-header-border: var(--header-border);
+  --color-header-hover: var(--header-hover);
+  --color-source: var(--source);
+  --color-source-foreground: var(--source-foreground);
+  --color-source-border: var(--source-border);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -73,26 +82,34 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  --radius: 0.5rem;
+  --background: oklch(0.965 0.006 255);
+  --foreground: oklch(0.22 0.04 262);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --card-foreground: oklch(0.22 0.04 262);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --popover-foreground: oklch(0.22 0.04 262);
+  --primary: oklch(0.32 0.09 262);
+  --primary-foreground: oklch(0.985 0.003 255);
+  --secondary: oklch(0.93 0.01 255);
+  --secondary-foreground: oklch(0.27 0.06 262);
+  --muted: oklch(0.93 0.01 255);
+  --muted-foreground: oklch(0.45 0.03 260);
+  --accent: oklch(0.94 0.02 258);
+  --accent-foreground: oklch(0.27 0.07 262);
+  --destructive: oklch(0.52 0.2 27);
+  --destructive-foreground: oklch(0.985 0.003 255);
+  --border: oklch(0.87 0.015 258);
+  --input: oklch(0.8 0.02 258);
+  --ring: oklch(0.5 0.12 262);
+  --header: oklch(0.25 0.07 262);
+  --header-foreground: oklch(0.985 0.003 255);
+  --header-muted: oklch(0.84 0.03 258);
+  --header-border: oklch(0.55 0.06 260);
+  --header-hover: oklch(0.33 0.08 262);
+  --source: oklch(0.94 0.025 255);
+  --source-foreground: oklch(0.28 0.08 262);
+  --source-border: oklch(0.78 0.05 258);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -152,5 +169,52 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
   }
+}
+
+/* Markdown inside assistant replies */
+.chat-markdown {
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.chat-markdown > * + * {
+  margin-top: 0.75rem;
+}
+.chat-markdown ol,
+.chat-markdown ul {
+  padding-left: 1.4rem;
+}
+.chat-markdown ol {
+  list-style: decimal;
+}
+.chat-markdown ul {
+  list-style: disc;
+}
+.chat-markdown li + li {
+  margin-top: 0.3rem;
+}
+.chat-markdown strong {
+  font-weight: 600;
+}
+.chat-markdown h1,
+.chat-markdown h2,
+.chat-markdown h3 {
+  font-weight: 600;
+  font-size: 1.05em;
+}
+.chat-markdown a {
+  color: var(--primary);
+  text-decoration: underline;
+}
+.chat-markdown code {
+  background-color: var(--muted);
+  border-radius: 0.25rem;
+  padding: 0.1rem 0.3rem;
+  font-size: 0.9em;
+}
+.chat-markdown blockquote {
+  border-left: 3px solid var(--border);
+  padding-left: 0.75rem;
+  color: var(--muted-foreground);
 }
