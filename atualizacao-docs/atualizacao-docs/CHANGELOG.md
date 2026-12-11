@@ -1,0 +1,20 @@
+# CHANGELOG — Assistente Nexa
+
+## 2026-12-11 — Ajuste do resumo (DEF-04, pendente de envio)
+- Resumo em lista, com até 30 palavras por item e "Documentos citados" em linha separada.
+- Quebras de linha do resumo preservadas na tela.
+- Botão Copiar copia texto sem os asteriscos do negrito.
+
+## 2026-12-11 — Resumo da conversa (enviado pelo aluno ao GitHub)
+- Novo botão "Resumir conversa" no cabeçalho, visível depois da primeira resposta.
+- Nova rota /api/summary e instruções em src/lib/summary-prompt.server.ts.
+- Validação compartilhada entre chat e resumo em src/lib/chat-validation.ts, sem mudar as regras do chat.
+- 11 testes novos em src/test/summary.test.ts.
+- Botões do cabeçalho com texto curto no celular ("Resumir", "Nova").
+
+## 2026-12-11 — Correção DEF-03 (commit afbfebc9)
+- Limite de 3.000 caracteres por resposta anterior e de 12.000 por requisição.
+
+## 2026-12-09 — Versão publicada (commit fa8e15f8)
+- Chat com base de conhecimento, citação de fonte, limite de 1.000 caracteres por mensagem e de 20 mensagens por hora por IP.
+- Correções DEF-01 (linha "Fonte:" em respostas sem informação) e DEF-02 (corte silencioso de texto longo).
