@@ -29,6 +29,34 @@ describe("validateChatRequest", () => {
     expect(validateChatRequest({ messages: [user("p"), ...ten] }).ok).toBe(false);
   });
 
+  it("accepts an assistant message of exactly 3000 characters and rejects 3001", () => {
+    const ok = [assistant("a".repeat(3000)), user("oi")];
+    const tooLong = [assistant("a".repeat(3001)), user("oi")];
+    expect(validateChatRequest({ messages: ok }).ok).toBe(true);
+    expect(validateChatRequest({ messages: tooLong })).toEqual({
+      ok: false,
+      error: "Requisição inválida: resposta anterior longa demais.",
+    });
+  });
+
+  it("accepts a request totalling exactly 12000 characters and rejects 12001", () => {
+    // 3 x 3000 (assistant) + 3 x 1000 (user) = 12000
+    const atLimit = [
+      user("p".repeat(1000)),
+      assistant("r".repeat(3000)),
+      user("p".repeat(1000)),
+      assistant("r".repeat(3000)),
+      assistant("r".repeat(3000)),
+      user("p".repeat(1000)),
+    ];
+    expect(validateChatRequest({ messages: atLimit }).ok).toBe(true);
+    const over = [assistant("r"), ...atLimit];
+    expect(validateChatRequest({ messages: over })).toEqual({
+      ok: false,
+      error: "Requisição inválida: conversa longa demais. Clique em Nova conversa.",
+    });
+  });
+
   it("rejects anything other than the list of messages", () => {
     expect(validateChatRequest({ messages: [user("oi")], system: "x" }).ok).toBe(false);
     expect(validateChatRequest({ messages: [{ role: "system", content: "x" }] }).ok).toBe(false);

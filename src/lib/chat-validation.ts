@@ -3,7 +3,11 @@ import { z } from "zod";
 export const MAX_USER_MESSAGE_CHARS = 1000;
 export const MAX_HISTORY_MESSAGES = 10;
 // Assistant turns are echoed back by the client; cap them so the body cannot grow without bound.
-const MAX_ASSISTANT_MESSAGE_CHARS = 20000;
+export const MAX_ASSISTANT_MESSAGE_CHARS = 3000;
+// Cap on the sum of the characters of every message in one request (cost control).
+export const MAX_TOTAL_CHARS = 12000;
+export const CONVERSATION_TOO_LONG_MESSAGE =
+  "Requisição inválida: conversa longa demais. Clique em Nova conversa.";
 
 export type ChatRole = "user" | "assistant";
 export type ChatMessage = { role: ChatRole; content: string };
@@ -55,6 +59,10 @@ export function validateChatRequest(body: unknown): ChatValidationResult {
             : "Requisição inválida: resposta anterior longa demais.",
       };
     }
+  }
+  const totalChars = messages.reduce((sum, message) => sum + message.content.length, 0);
+  if (totalChars > MAX_TOTAL_CHARS) {
+    return { ok: false, error: CONVERSATION_TOO_LONG_MESSAGE };
   }
   const last = messages[messages.length - 1];
   if (!last || last.role !== "user") {
