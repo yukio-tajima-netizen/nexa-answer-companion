@@ -1,19 +1,20 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
-import { AlertCircle, Plus, RotateCw, Send } from "lucide-react";
+import { AlertCircle, Check, Copy, FileText, Plus, RotateCw, Send, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { AssistantMessage } from "@/components/chat/AssistantMessage";
+import ReactMarkdown from "react-markdown";
 import {
   MAX_USER_MESSAGE_CHARS,
+  conversationToSummarize,
   exceedsUserMessageLimit,
   historyToSend,
   type ChatMessage,
 } from "@/lib/chat-validation";
 
 const TITLE = "Assistente Nexa";
-const DESCRIPTION =
-  "Copiloto interno para consultar políticas e procedimentos da Nexa Logística.";
+const DESCRIPTION = "Copiloto interno para consultar políticas e procedimentos da Nexa Logística.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -37,16 +38,19 @@ const SUGGESTIONS = [
 ];
 
 const GENERIC_ERROR = "Não foi possível obter a resposta. Verifique sua conexão e tente novamente.";
+const SUMMARY_ERROR = "Não foi possível gerar o resumo. Verifique sua conexão e tente novamente.";
 
-async function requestAnswer(
+/** Posts the messages to a streaming route (/api/chat or /api/summary) and reports each piece of text. */
+async function requestStream(
+  url: "/api/chat" | "/api/summary",
   messages: ChatMessage[],
   signal: AbortSignal,
   onDelta: (text: string) => void,
 ) {
-  const response = await fetch("/api/chat", {
+  const response = await fetch(url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ messages: historyToSend(messages) }),
+    body: JSON.stringify({ messages }),
     signal,
   });
   if (!response.ok || !response.body) {
@@ -91,14 +95,25 @@ function Index() {
   const [sending, setSending] = useState(false);
   const [partial, setPartial] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [summary, setSummary] = useState<string | null>(null);
+  const [summarizing, setSummarizing] = useState(false);
+  const [summaryError, setSummaryError] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
+  const summaryAbortRef = useRef<AbortController | null>(null);
   const endRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ block: "end" });
-  }, [messages, partial, sending, error]);
+  }, [messages, partial, sending, error, summary, summarizing, summaryError]);
 
-  useEffect(() => () => abortRef.current?.abort(), []);
+  useEffect(
+    () => () => {
+      abortRef.current?.abort();
+      summaryAbortRef.current?.abort();
+    },
+    [],
+  );
 
   async function run(history: ChatMessage[]) {
     const controller = new AbortController();
@@ -108,7 +123,7 @@ function Index() {
     setPartial("");
     let text = "";
     try {
-      await requestAnswer(history, controller.signal, (delta) => {
+      await requestStream("/api/chat", historyToSend(history), controller.signal, (delta) => {
         text += delta;
         setPartial(text);
       });
@@ -131,12 +146,66 @@ function Index() {
     }
   }
 
+  function clearSummary() {
+    summaryAbortRef.current?.abort();
+    summaryAbortRef.current = null;
+    setSummary(null);
+    setSummaryError(null);
+    setSummarizing(false);
+    setCopied(false);
+  }
+
+  async function summarize() {
+    const conversation = conversationToSummarize(messages);
+    if (conversation.length === 0 || sending || summarizing) return;
+    const controller = new AbortController();
+    summaryAbortRef.current = controller;
+    setSummarizing(true);
+    setSummary(null);
+    setSummaryError(null);
+    setCopied(false);
+    let text = "";
+    try {
+      await requestStream("/api/summary", conversation, controller.signal, (delta) => {
+        text += delta;
+      });
+      if (controller.signal.aborted) return;
+      if (!text.trim()) throw new Error(SUMMARY_ERROR);
+      setSummary(text.trim());
+    } catch (caught) {
+      if (controller.signal.aborted) return;
+      setSummaryError(
+        caught instanceof Error && caught.name !== "TypeError" && caught.name !== "SyntaxError"
+          ? caught.message
+          : SUMMARY_ERROR,
+      );
+    } finally {
+      if (summaryAbortRef.current === controller) {
+        summaryAbortRef.current = null;
+        setSummarizing(false);
+      }
+    }
+  }
+
+  async function copySummary() {
+    if (!summary) return;
+    try {
+      await navigator.clipboard.writeText(summary);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
+  }
+
   function send(text: string) {
     if (exceedsUserMessageLimit(text)) return;
     const content = text.trim();
-    if (!content || sending) return;
+    if (!content || sending || summarizing) return;
+    // A new question makes an earlier summary outdated.
+    clearSummary();
     // A failed question stays on screen; a new one replaces it instead of piling up unanswered turns.
-    const base = error && messages[messages.length - 1]?.role === "user" ? messages.slice(0, -1) : messages;
+    const base =
+      error && messages[messages.length - 1]?.role === "user" ? messages.slice(0, -1) : messages;
     const history: ChatMessage[] = [...base, { role: "user", content }];
     setMessages(history);
     setDraft("");
@@ -146,6 +215,7 @@ function Index() {
   function newConversation() {
     abortRef.current?.abort();
     abortRef.current = null;
+    clearSummary();
     setMessages([]);
     setDraft("");
     setPartial("");
@@ -167,6 +237,7 @@ function Index() {
 
   const empty = messages.length === 0;
   const overLimit = exceedsUserMessageLimit(draft);
+  const hasAnswer = messages.some((message) => message.role === "assistant");
 
   return (
     <div className="flex h-dvh flex-col bg-background text-foreground">
@@ -180,16 +251,33 @@ function Index() {
               Políticas e procedimentos da Nexa Logística
             </p>
           </div>
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={newConversation}
-            className="shrink-0 border-header-border bg-transparent text-header-foreground hover:bg-header-hover hover:text-header-foreground"
-          >
-            <Plus className="size-4" aria-hidden="true" />
-            Nova conversa
-          </Button>
+          <div className="flex shrink-0 items-center gap-2">
+            {hasAnswer ? (
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => void summarize()}
+                disabled={sending || summarizing}
+                className="border-header-border bg-transparent text-header-foreground hover:bg-header-hover hover:text-header-foreground"
+              >
+                <FileText className="size-4" aria-hidden="true" />
+                <span className="sm:hidden">Resumir</span>
+                <span className="hidden sm:inline">Resumir conversa</span>
+              </Button>
+            ) : null}
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={newConversation}
+              className="border-header-border bg-transparent text-header-foreground hover:bg-header-hover hover:text-header-foreground"
+            >
+              <Plus className="size-4" aria-hidden="true" />
+              <span className="sm:hidden">Nova</span>
+              <span className="hidden sm:inline">Nova conversa</span>
+            </Button>
+          </div>
         </div>
       </header>
 
@@ -260,7 +348,10 @@ function Index() {
                     role="alert"
                     className="grid grid-cols-[auto_minmax(0,1fr)] gap-3 rounded-lg border border-destructive/40 bg-destructive/5 px-4 py-3 text-sm"
                   >
-                    <AlertCircle className="mt-0.5 size-4 shrink-0 text-destructive" aria-hidden="true" />
+                    <AlertCircle
+                      className="mt-0.5 size-4 shrink-0 text-destructive"
+                      aria-hidden="true"
+                    />
                     <div className="min-w-0">
                       <p className="font-medium text-foreground">Não foi possível responder</p>
                       <p className="mt-0.5 text-muted-foreground">{error}</p>
@@ -270,6 +361,94 @@ function Index() {
                         variant="outline"
                         className="mt-3"
                         onClick={() => void run(messages)}
+                      >
+                        <RotateCw className="size-4" aria-hidden="true" />
+                        Tentar novamente
+                      </Button>
+                    </div>
+                  </div>
+                </li>
+              ) : null}
+              {summarizing ? (
+                <li>
+                  <div
+                    role="status"
+                    className="flex items-center gap-2 rounded-lg border border-border bg-card px-4 py-3 text-sm text-muted-foreground"
+                  >
+                    <span className="flex gap-1" aria-hidden="true">
+                      <span className="size-1.5 animate-pulse rounded-full bg-muted-foreground" />
+                      <span className="size-1.5 animate-pulse rounded-full bg-muted-foreground [animation-delay:200ms]" />
+                      <span className="size-1.5 animate-pulse rounded-full bg-muted-foreground [animation-delay:400ms]" />
+                    </span>
+                    Gerando resumo...
+                  </div>
+                </li>
+              ) : null}
+              {summary ? (
+                <li>
+                  <section
+                    aria-labelledby="resumo-titulo"
+                    data-testid="resumo"
+                    className="rounded-lg border border-source-border bg-source px-4 py-3 text-sm text-source-foreground sm:text-base"
+                  >
+                    <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2">
+                      <h2 id="resumo-titulo" className="flex items-center gap-2 font-semibold">
+                        <FileText className="size-4 shrink-0" aria-hidden="true" />
+                        Resumo da conversa
+                      </h2>
+                      <div className="flex items-center gap-1">
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => void copySummary()}
+                        >
+                          {copied ? (
+                            <Check className="size-4" aria-hidden="true" />
+                          ) : (
+                            <Copy className="size-4" aria-hidden="true" />
+                          )}
+                          {copied ? "Copiado" : "Copiar"}
+                        </Button>
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="ghost"
+                          onClick={clearSummary}
+                          aria-label="Fechar resumo"
+                        >
+                          <X className="size-4" aria-hidden="true" />
+                        </Button>
+                      </div>
+                    </div>
+                    <div className="chat-markdown mt-2">
+                      <ReactMarkdown>{summary}</ReactMarkdown>
+                    </div>
+                    <p className="mt-2 text-xs opacity-80">
+                      Resumo gerado por IA a partir desta conversa. Confira nas respostas acima.
+                    </p>
+                  </section>
+                </li>
+              ) : null}
+              {summaryError ? (
+                <li>
+                  <div
+                    role="alert"
+                    className="grid grid-cols-[auto_minmax(0,1fr)] gap-3 rounded-lg border border-destructive/40 bg-destructive/5 px-4 py-3 text-sm"
+                  >
+                    <AlertCircle
+                      className="mt-0.5 size-4 shrink-0 text-destructive"
+                      aria-hidden="true"
+                    />
+                    <div className="min-w-0">
+                      <p className="font-medium text-foreground">Não foi possível gerar o resumo</p>
+                      <p className="mt-0.5 text-muted-foreground">{summaryError}</p>
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        className="mt-3"
+                        onClick={() => void summarize()}
                       >
                         <RotateCw className="size-4" aria-hidden="true" />
                         Tentar novamente
@@ -305,7 +484,7 @@ function Index() {
             </div>
             <Button
               type="submit"
-              disabled={sending || overLimit || draft.trim().length === 0}
+              disabled={sending || summarizing || overLimit || draft.trim().length === 0}
               className="shrink-0"
             >
               <Send className="size-4" aria-hidden="true" />
@@ -328,8 +507,8 @@ function Index() {
           </div>
         </form>
         <footer className="mx-auto w-full max-w-3xl px-4 pb-3 pt-1 text-center text-xs text-muted-foreground">
-          Empresa fictícia criada para fins acadêmicos. Respostas geradas por IA podem conter
-          erros: confira a fonte citada.
+          Empresa fictícia criada para fins acadêmicos. Respostas geradas por IA podem conter erros:
+          confira a fonte citada.
         </footer>
       </div>
     </div>
