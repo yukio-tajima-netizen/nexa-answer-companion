@@ -190,7 +190,8 @@ function Index() {
   async function copySummary() {
     if (!summary) return;
     try {
-      await navigator.clipboard.writeText(summary);
+      // Copies plain text: without the Markdown bold markers.
+      await navigator.clipboard.writeText(summary.replace(/\*\*/g, ""));
       setCopied(true);
     } catch {
       setCopied(false);
@@ -422,7 +423,8 @@ function Index() {
                       </div>
                     </div>
                     <div className="chat-markdown mt-2">
-                      <ReactMarkdown>{summary}</ReactMarkdown>
+                      {/* Each line of the summary stays on its own line, even without a blank line between them. */}
+                      <ReactMarkdown>{summary.replace(/\n/g, "  \n")}</ReactMarkdown>
                     </div>
                     <p className="mt-2 text-xs opacity-80">
                       Resumo gerado por IA a partir desta conversa. Confira nas respostas acima.
