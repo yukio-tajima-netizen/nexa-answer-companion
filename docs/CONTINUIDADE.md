@@ -25,7 +25,7 @@ Entrega: 30/01/2027. Meta interna: tudo pronto até 25/01/2027.
 4. MVP no Lovable e publicação — publicado e validado
 5. Bateria de testes — concluída: T-01 a T-17 aprovados; DEF-01, DEF-02 e DEF-03 fechados
 6. Diferenciais — resumo da conversa publicado; MCP a definir
-7. README e documento teórico — não iniciado
+7. README e documento teórico — README validado; documento teórico redigido, em revisão
 8. Roteiro, ensaio e gravação do vídeo — não iniciado
 9. Auditoria final — não iniciado
 
@@ -45,7 +45,7 @@ https://nexa-answer-companion.lovable.app/
 Pasta: evidencias-ia. Salvar prints com data no nome (ex.: 2026-12-09_claude_planejamento.png).
 
 ## Próximo passo
-README escrito com 5 telas capturadas pelo Claude in Chrome (P7 implementado). Próximo: enviar atualizacao-readme.zip ao GitHub e conferir a página do repositório; depois decidir MCP e iniciar o documento teórico.
+Pacote atualizacao-final pronto (evidências, README, docs). Próximo: aluno envia ao GitHub; conferência final de conteúdo público; tornar o repositório público; vídeo; revisão do documento teórico.
 
 ## Onde ficam os documentos
 No repositório GitHub: CHANGELOG.md na raiz; CONTINUIDADE.md, REQUISITOS.md, DECISOES.md, TESTES.md, AUDITORIA.md, prompt-sistema.md e base-conhecimento/ na pasta docs/.

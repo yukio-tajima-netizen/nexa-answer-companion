@@ -1,6 +1,10 @@
 # CHANGELOG — Assistente Nexa
 
-## 2026-12-12 — README e telas (pendente de envio)
+## 2026-12-12 — Evidências e correções na documentação
+- docs/EVIDENCIAS.md e docs/evidencias/ com 7 telas capturadas pelo Claude in Chrome.
+- README: seção de evidências; nota sobre npm install --legacy-peer-deps (DEF-05); contagem de defeitos atualizada.
+
+## 2026-12-12 — README e telas
 - README do projeto com descrição, telas, como acessar e executar, base de conhecimento, tecnologias, ferramentas de IA, segurança, testes e limitações.
 - Telas em docs/prints/.
 

@@ -58,6 +58,8 @@ npm install
 npm run dev
 ```
 
+Se o `npm install` falhar com erro de dependências, use `npm install --legacy-peer-deps`. Foi assim que o projeto foi instalado na auditoria de código.
+
 Outros comandos: `npm test` (testes automatizados), `npm run build` (versão de produção), `npm run lint`.
 
 Limitação: as respostas usam o serviço de IA do Lovable (Lovable AI Gateway), cuja chave é fornecida pelo ambiente do Lovable. Executado fora dele, o app abre normalmente, mas as perguntas recebem a mensagem "Não foi possível falar com o serviço de IA".
@@ -101,6 +103,10 @@ Modelo de IA usado nas respostas, conforme o código (`src/routes/api/chat.ts`):
 | Lovable (agente) | Geração da aplicação (interface, rota do chat, validação, limite por IP, testes automatizados) e correções a partir dos prompts | Histórico de commits |
 | Claude in Chrome | Captura das telas deste README e tentativa de publicação (o agente não conseguiu publicar; a publicação foi feita manualmente) | docs/DECISOES.md |
 
+## Evidências do uso de IA
+
+Telas do agente do Lovable pedindo confirmação de custo, do histórico de commits do agente e do consumo de créditos estão em [docs/EVIDENCIAS.md](docs/EVIDENCIAS.md), junto com a lista dos registros mantidos durante o projeto.
+
 ## Segurança e uso responsável
 
 - O prompt de sistema, a base de conhecimento e a chave de IA ficam somente no servidor. Uma busca no código entregue ao navegador não encontrou trechos da base nem do prompt (teste T-15).
@@ -113,7 +119,7 @@ Modelo de IA usado nas respostas, conforme o código (`src/routes/api/chat.ts`):
 
 - 21 testes registrados em [docs/TESTES.md](docs/TESTES.md), com resultado esperado, resultado observado e evidência.
 - 28 testes automatizados no repositório (`npm test`).
-- 4 defeitos encontrados e corrigidos durante o desenvolvimento (DEF-01 a DEF-04).
+- 5 defeitos encontrados e corrigidos durante o desenvolvimento (DEF-01 a DEF-05).
 - Auditoria de código em [docs/AUDITORIA.md](docs/AUDITORIA.md).
 
 ## Limitações
@@ -126,6 +132,7 @@ Modelo de IA usado nas respostas, conforme o código (`src/routes/api/chat.ts`):
 
 ## Documentação do projeto
 
+- [docs/EVIDENCIAS.md](docs/EVIDENCIAS.md): evidências do uso de IA no desenvolvimento
 - [docs/REQUISITOS.md](docs/REQUISITOS.md): requisitos do enunciado e situação de cada um
 - [docs/DECISOES.md](docs/DECISOES.md): decisões técnicas e justificativas
 - [docs/TESTES.md](docs/TESTES.md): testes e defeitos
