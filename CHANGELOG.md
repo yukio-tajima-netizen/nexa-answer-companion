@@ -1,6 +1,13 @@
 # CHANGELOG — Assistente Nexa
 
-## 2026-12-11 — Ajuste do resumo (DEF-04, pendente de envio)
+## 2026-12-12 — README e telas (pendente de envio)
+- README do projeto com descrição, telas, como acessar e executar, base de conhecimento, tecnologias, ferramentas de IA, segurança, testes e limitações.
+- Telas em docs/prints/.
+
+## 2026-12-11 — Publicação da versão com resumo
+- Versão com "Resumir conversa" publicada em nexa-answer-companion.lovable.app (botão 変更を公開 do Lovable).
+
+## 2026-12-11 — Ajuste do resumo (DEF-04)
 - Resumo em lista, com até 30 palavras por item e "Documentos citados" em linha separada.
 - Quebras de linha do resumo preservadas na tela.
 - Botão Copiar copia texto sem os asteriscos do negrito.
