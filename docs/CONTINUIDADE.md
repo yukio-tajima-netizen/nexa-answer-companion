@@ -14,19 +14,18 @@ Entrega: 30/01/2027. Meta interna: tudo pronto até 25/01/2027.
 - 14 a 20/01: auditoria final e simulação de banca.
 - 21 a 30/01: folga para imprevistos e entrega.
 
-## Estado atual (2026-12-09)
-- Etapa 1 (escopo e ferramentas): Lovable definido; prazo 30/01/2027. Critérios de avaliação ainda não informados.
-- Etapa 2 (empresa fictícia e base de conhecimento): implementada e revisada pelo aluno. Empresa: Nexa Logística. 10 documentos em base-conhecimento/
+## Estado atual (2026-12-27)
+- Todos os entregáveis prontos: documento teórico (PDF), app publicado, repositório público e vídeo pitch.
 
 ## Etapas
 1. Fechar prazo, critérios e ferramenta — parcial
 2. Empresa fictícia e documentos da base — implementado, revisado pelo aluno
 3. Prompt de sistema do copiloto — implementado (v1), validação na etapa 5
 4. MVP no Lovable e publicação — publicado e validado
-5. Bateria de testes — concluída: T-01 a T-17 aprovados; DEF-01, DEF-02 e DEF-03 fechados
-6. Diferenciais — resumo da conversa publicado; MCP a definir
-7. README e documento teórico — README validado; documento teórico redigido, em revisão
-8. Roteiro, ensaio e gravação do vídeo — não iniciado
+5. Bateria de testes — concluída: T-01 a T-21 aprovados; DEF-01 a DEF-05 fechados
+6. Diferenciais — resumo da conversa publicado; MCP usado no processo
+7. README e documento teórico — README e documento teórico concluídos
+8. Roteiro, ensaio e gravação do vídeo — concluída (vídeo no Google Drive, 2026-12-27)
 9. Auditoria final — não iniciado
 
 ## Riscos conhecidos
@@ -45,7 +44,7 @@ https://nexa-answer-companion.lovable.app/
 Pasta: evidencias-ia. Salvar prints com data no nome (ex.: 2026-12-09_claude_planejamento.png).
 
 ## Próximo passo
-Pacote atualizacao-final pronto (evidências, README, docs). Próximo: aluno envia ao GitHub; conferência final de conteúdo público; tornar o repositório público; vídeo; revisão do documento teórico.
+Entregar no AVA: PDF do documento teórico, link do app, link do repositório e link do vídeo.
 
 ## Onde ficam os documentos
 No repositório GitHub: CHANGELOG.md na raiz; CONTINUIDADE.md, REQUISITOS.md, DECISOES.md, TESTES.md, AUDITORIA.md, prompt-sistema.md e base-conhecimento/ na pasta docs/.
