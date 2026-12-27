@@ -41,7 +41,7 @@
 - Lovable Cloud não foi ativado (sem login e sem conversas salvas, não é necessário). A IA usa o saldo de uso do workspace, com autorização do aluno.
 - O prompt de sistema fica em src/lib/chat-prompt.server.ts.
 - Objetivo original preservado: prompt, base e chave ficam no servidor, segundo o relato do Lovable.
-- Verificação pendente: confirmar que a base e a chave não aparecem no código entregue ao navegador (teste em TESTES.md, etapa 5).
+- Verificação feita: base e chave não aparecem no código do navegador (T-15 aprovado, 2026-12-09).
 - Consequência: o diferencial "histórico de conversas" salvo em banco exigirá ativar o Lovable Cloud.
 
 ## DEC-07 — Limite de uso por visitante em memória
@@ -75,7 +75,7 @@
 - O Lovable criou automaticamente um commit "Add project README".
 - Para criar o repositório, o app lovable.dev no GitHub foi autorizado com acesso a todos os repositórios (leitura e escrita de código, administração e workflows).
 - Ação de menor privilégio: restringir o app lovable.dev a "Only select repositories", apenas nexa-answer-companion.
-- Visibilidade do repositório: privado (cadeado no GitHub, 2026-12-09). Manter privado até o fim do trabalho.
+- Visibilidade do repositório: privado até 2026-12-12; tornado público para a entrega, depois da conferência do conteúdo.
 
 ## DEC-09 — Fluxo de alterações pelo GitHub
 - Data: 2026-12-11
