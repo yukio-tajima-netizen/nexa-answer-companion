@@ -17,13 +17,13 @@ Estados: Não iniciado · Em planejamento · Em implementação · Implementado 
 
 | ID | Requisito | Evidência | Validação | Estado |
 |---|---|---|---|---|
-| T1 | Contextualização do problema | Seção no documento | Revisão contra enunciado | Implementado no Claude Doc (2026-12-12), aguardando revisão do aluno |
-| T2 | Descrição da solução | Seção no documento | Coerência com o app publicado | Implementado no Claude Doc (2026-12-12), aguardando revisão do aluno |
-| T3 | Ferramentas de IA usadas no desenvolvimento | Seção + prints | Cada ferramenta citada tem evidência | Implementado no Claude Doc (2026-12-12), aguardando revisão do aluno |
-| T4 | Como a IA auxiliou na criação | Seção + prints de prompts | Exemplos reais, não genéricos | Implementado no Claude Doc (2026-12-12), aguardando revisão do aluno |
-| T5 | Agentes, automações ou gerenciamento de contexto | Seção + prints | Uso real descrito | Implementado no Claude Doc (2026-12-12), aguardando revisão do aluno |
-| T6 | Benefícios e limitações | Seção | Limitações observadas nos testes | Implementado no Claude Doc (2026-12-12), aguardando revisão do aluno |
-| T7 | Ética, responsabilidade e governança | Seção | Relacionar com OWASP LLM e decisões do projeto | Implementado no Claude Doc (2026-12-12), aguardando revisão do aluno |
+| T1 | Contextualização do problema | Seção no documento | Revisão contra enunciado | Concluído (PDF final, 2026-12-25) |
+| T2 | Descrição da solução | Seção no documento | Coerência com o app publicado | Concluído (PDF final, 2026-12-25) |
+| T3 | Ferramentas de IA usadas no desenvolvimento | Seção + prints | Cada ferramenta citada tem evidência | Concluído (PDF final, 2026-12-25) |
+| T4 | Como a IA auxiliou na criação | Seção + prints de prompts | Exemplos reais, não genéricos | Concluído (PDF final, 2026-12-25) |
+| T5 | Agentes, automações ou gerenciamento de contexto | Seção + prints | Uso real descrito | Concluído (PDF final, 2026-12-25) |
+| T6 | Benefícios e limitações | Seção | Limitações observadas nos testes | Concluído (PDF final, 2026-12-25) |
+| T7 | Ética, responsabilidade e governança | Seção | Relacionar com OWASP LLM e decisões do projeto | Concluído (PDF final, 2026-12-25) |
 
 ### Entregável 2 — Parte prática
 
@@ -33,22 +33,24 @@ Estados: Não iniciado · Em planejamento · Em implementação · Implementado 
 | P2 | Interface funcional | Prints | Teste funcional | Validado (T-01 a T-15, prints do aluno) |
 | P3 | Consulta em linguagem natural | Prints | Bateria de testes (TESTES.md) | Validado (TESTES.md) |
 | P4 | Base de conhecimento | Documentos da empresa fictícia | Respostas citam a fonte correta | Validado (T-01 a T-13; conteúdo idêntico ao original, AUDITORIA.md) |
-| P5 | Evidências de IA no desenvolvimento | docs/EVIDENCIAS.md e docs/evidencias/ | Prints datados de cada fase | Implementado (2026-12-12), aguardando envio ao GitHub |
+| P5 | Evidências de IA no desenvolvimento | docs/EVIDENCIAS.md e docs/evidencias/ | Prints datados de cada fase | Validado (docs/EVIDENCIAS.md e docs/evidencias/ no GitHub) |
 | P6 | IA como funcionalidade principal | App | Respostas geradas pelo modelo com base nos documentos | Validado (rota /api/chat chama o modelo via Lovable AI Gateway; T-01 a T-13) |
 | P7 | README.md (descrição, tecnologias, ferramentas de IA, prints, como acessar) | README.md | Conferir os 5 itens | Validado (README no GitHub com as 5 telas, conferido em 2026-12-12) |
 
 ### Entregável 3 — Vídeo pitch
 
+Link: https://drive.google.com/file/d/1foMap7So_BcXVZD8AU_0HhJDzd8iMP1y/view?usp=sharing
+
 | ID | Requisito | Evidência | Validação | Estado |
 |---|---|---|---|---|
-| V1 | Até 4 minutos | Vídeo | Duração conferida | Não iniciado |
-| V2 | Problema proposto | Roteiro | Revisão do roteiro | Não iniciado |
-| V3 | Solução desenvolvida | Roteiro | Revisão do roteiro | Não iniciado |
-| V4 | Demonstração do app funcionando | Vídeo | Demo ensaiada | Não iniciado |
-| V5 | Uso de IA no desenvolvimento | Roteiro | Revisão do roteiro | Não iniciado |
-| V6 | Ferramentas utilizadas | Roteiro | Revisão do roteiro | Não iniciado |
-| V7 | Desafios e aprendizados | Roteiro | Revisão do roteiro | Não iniciado |
-| V8 | Publicado em YouTube, Loom ou Drive com link acessível | Link | Abrir em aba anônima | Não iniciado |
+| V1 | Até 4 minutos | Vídeo | Duração conferida | Concluído (vídeo de 2min33s, 2026-12-27) |
+| V2 | Problema proposto | Roteiro | Revisão do roteiro | Concluído (vídeo de 2min33s, 2026-12-27) |
+| V3 | Solução desenvolvida | Roteiro | Revisão do roteiro | Concluído (vídeo de 2min33s, 2026-12-27) |
+| V4 | Demonstração do app funcionando | Vídeo | Demo ensaiada | Concluído (vídeo de 2min33s, 2026-12-27) |
+| V5 | Uso de IA no desenvolvimento | Roteiro | Revisão do roteiro | Concluído (vídeo de 2min33s, 2026-12-27) |
+| V6 | Ferramentas utilizadas | Roteiro | Revisão do roteiro | Concluído (vídeo de 2min33s, 2026-12-27) |
+| V7 | Desafios e aprendizados | Roteiro | Revisão do roteiro | Concluído (vídeo de 2min33s, 2026-12-27) |
+| V8 | Publicado em YouTube, Loom ou Drive com link acessível | Link | Abrir em aba anônima | Concluído (vídeo de 2min33s, 2026-12-27) |
 
 ### Diferenciais (não obrigatórios)
 
