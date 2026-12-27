@@ -18,7 +18,7 @@ Entrega: 30/01/2027. Meta interna: tudo pronto até 25/01/2027.
 - Todos os entregáveis prontos: documento teórico (PDF), app publicado, repositório público e vídeo pitch.
 
 ## Etapas
-1. Fechar prazo, critérios e ferramenta — parcial
+1. Fechar prazo, critérios e ferramenta — concluída (prazo 30/01/2027; ferramenta Lovable; enunciado conferido)
 2. Empresa fictícia e documentos da base — implementado, revisado pelo aluno
 3. Prompt de sistema do copiloto — implementado (v1), validação na etapa 5
 4. MVP no Lovable e publicação — publicado e validado
@@ -26,7 +26,7 @@ Entrega: 30/01/2027. Meta interna: tudo pronto até 25/01/2027.
 6. Diferenciais — resumo da conversa publicado; MCP usado no processo
 7. README e documento teórico — README e documento teórico concluídos
 8. Roteiro, ensaio e gravação do vídeo — concluída (vídeo no Google Drive, 2026-12-27)
-9. Auditoria final — não iniciado
+9. Auditoria final — concluída (revisão completa do repositório em 2026-12-27)
 
 ## Riscos conhecidos
 - Evidências de uso de IA não coletadas durante o processo.

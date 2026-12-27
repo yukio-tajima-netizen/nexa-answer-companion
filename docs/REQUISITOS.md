@@ -11,7 +11,7 @@ Origem: enunciado "Construindo um Copiloto Corporativo com IA" (PDF)
 
 ## Matriz de rastreabilidade
 
-Estados: Não iniciado · Em planejamento · Em implementação · Implementado · Em validação · Validado · Bloqueado
+Estados: Não iniciado · Em planejamento · Em implementação · Implementado · Em validação · Validado · Bloqueado · Concluído
 
 ### Entregável 1 — Parte teórica (documento)
 
